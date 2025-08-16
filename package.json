@@ -1,0 +1,27 @@
+{
+  "name": "qrsend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "Zero-setup file beaming over Wi-Fi with a QR code",
+  "keywords": [
+    "qr",
+    "wifi",
+    "file-transfer",
+    "cli",
+    "stream"
+  ],
+  "bin": {
+    "qrsend": "./index.js"
+  },
+  "dependencies": {
+    "cli-progress": "^3.12.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
