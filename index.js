@@ -27,12 +27,12 @@ let stats;
 try {
   stats = statSync(resolvedPath);
 } catch (error) {
-  console.error(`❌ File not found: ${filePath}`);
+  console.error(`File not found: ${filePath}`);
   process.exit(1);
 }
 
 if (!stats.isFile()) {
-  console.error(`❌ Path is not a regular file: ${filePath}`);
+  console.error(`Path is not a regular file: ${filePath}`);
   process.exit(1);
 }
 
@@ -40,7 +40,7 @@ try {
   accessSync(resolvedPath, constants.R_OK);
 } catch {
   console.error(
-    `❌ File exists but is not readable (permissions): ${filePath}`
+    `File exists but is not readable (permissions): ${filePath}`
   );
   process.exit(1);
 }
@@ -48,7 +48,7 @@ try {
 const fileSize = stats.size;
 const fileName = path.basename(resolvedPath);
 
-console.log(`✅ Validated: ${fileName} (${fileSize} bytes)`);
+console.log(`Validated: ${fileName} (${fileSize} bytes)`);
 
 // progress bar
 const bar = new cliProgress.SingleBar({}, cliProgress.Presets.shades_classic);
@@ -96,5 +96,5 @@ server.listen(0, () => {
 
   qrcode.generate(url, { small: true });
 
-  console.log(`🟢 Open http://localhost:${port} to download file ${fileName}`);
+  console.log(`Open http://localhost:${port} to download file ${fileName}`);
 });
